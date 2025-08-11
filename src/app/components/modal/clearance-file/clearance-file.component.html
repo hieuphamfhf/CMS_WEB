@@ -1,0 +1,16 @@
+<div>
+  <cdk-virtual-scroll-viewport itemSize="73" class="demo-infinite-container">
+    <nz-list>
+      <nz-radio-group [(ngModel)]="checkPath">
+        <nz-list-item *cdkVirtualFor="let file of files|async">
+          <nz-skeleton *ngIf="!file" [nzAvatar]="true" [nzParagraph]="{ rows: 1 }"></nz-skeleton>
+          <nz-list-item-extra>
+            <app-select-file-theme [isChecked]="file['isChecked']" [filePath]="file['path']" [fileType]="file['type']"
+                                   [fileName]="file['name']"></app-select-file-theme>
+          </nz-list-item-extra>
+        </nz-list-item>
+      </nz-radio-group>
+    </nz-list>
+  </cdk-virtual-scroll-viewport>
+</div>
+

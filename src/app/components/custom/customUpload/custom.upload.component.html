@@ -1,0 +1,8 @@
+<nz-spin [nzSpinning]="uploading" nzTip="Loading..." [nzSize]="'small'">
+  <nz-upload [nzType]="'drag'" [nzBeforeUpload]="beforeUpload" [nzShowUploadList]="false" [nzCustomRequest]="handleUpload" [nzDisabled]="disabled">
+    <button nz-button type="button">
+      <i nz-icon nzType="upload"></i>
+      <span>上傳附件</span>
+    </button>
+  </nz-upload>
+</nz-spin>

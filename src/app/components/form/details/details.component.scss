@@ -1,0 +1,25 @@
+.ant-form {
+  .ant-col {
+    .ant-row {
+      border: 1px solid #000000;
+
+      .ant-col {
+        border: 1.5px solid #00000075;
+
+        input {
+          width: 100%;
+          max-width: 100%;
+        }
+      }
+    }
+  }
+}
+
+nz-divider {
+  color: #333;
+  fontweight: normal;
+}
+
+.inner-box {
+  margin: 0 8px;
+}

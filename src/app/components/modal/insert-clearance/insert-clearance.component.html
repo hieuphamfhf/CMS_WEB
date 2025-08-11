@@ -1,0 +1,53 @@
+<div nz-row nzJustify="space-around" [nzGutter]="[8,8]">
+  <button nz-col nzSpan="6" nz-button nzSize="large" nzType="primary" nzShape="round" routerLink="/form/detail" [queryParams]="{EditMode:'Insert'}" (click)="closeThisModal()">
+    新增報關資料
+  </button>
+  <button #showExcel nz-button nzSize="large" nzType="primary" nzShape="round" nz-col nzSpan="6" (click)="showHideExcel()">{{showExcelStr}}</button>
+  <div nz-col nzSpan="24" *ngIf="showInsertExcel">
+    <div nz-row nzJustify="center" [nzGutter]="[8,8]">
+      <nz-spin nz-col nzSpan="24" [nzSpinning]="uploading" nzTip="Loading..." [nzSize]="'small'">
+        <nz-upload [nzType]="'drag'" [nzShowUploadList]="false" [nzCustomRequest]="handleUpload">
+          <button nz-button type="button">
+            <i nz-icon nzType="upload"></i>
+            <span>上傳附件</span>
+          </button>
+        </nz-upload>
+
+        <nz-table #fixedTable [nzData]="listOfData">
+          <thead>
+          <tr>
+            <th
+              *ngFor="let column of listObColumn|async"
+              [nzWidth]="column.width"
+              [nzBreakWord]="column.breakWord"
+              [nzSortOrder]="column.sortOrder"
+              [nzSortFn]="column.sortFn"
+              [nzSortDirections]="column.sortDirections"
+              [nzFilterMultiple]="column.filterMultiple"
+              [nzFilters]="column.listOfFilter"
+              [nzFilterFn]="column.filterFn"
+            >
+              <span style="font-size:smaller">{{ column.name }}</span>
+            </th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let data of fixedTable.data">
+            <td><span style="font-size:smaller">{{ data['hsCode'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['matCode'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['clearanceId'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['enName'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['description'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['productCertificate'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['analysisClassification'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['chemical'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['inspectionItem'] }}</span></td>
+            <td><span style="font-size:smaller">{{ data['taxFreeContractNumber'] }}</span></td>
+          </tr>
+          </tbody>
+        </nz-table>
+      </nz-spin>
+      <button nz-button nzType="default" nzShape="round" nz-col [nzSpan]="6" (click)='insertClearances()'>確認上傳資料</button>
+    </div>
+  </div>
+</div>

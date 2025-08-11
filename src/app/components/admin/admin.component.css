@@ -1,0 +1,9 @@
+.component {
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.breadcrumb {
+  margin-left: 20px;
+}

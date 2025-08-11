@@ -1,0 +1,10 @@
+<div>
+  <label> NotesID:
+    <input nz-input type="text" [(ngModel)]="notesId" [disabled]="mode==='update'"/>
+  </label>
+  <label nz-checkbox [nzChecked]="checked" (nzCheckedChange)="permissionCheckEvent($event)">管理編輯</label>
+
+  <br/>
+  <button nz-button [nzType]="'primary'" *ngIf="mode==='insert'" (click)="saveInsert()">儲存 I</button>
+  <button nz-button [nzType]="'primary'" *ngIf="mode==='update'" (click)="saveUpdate()">儲存 U</button>
+</div>

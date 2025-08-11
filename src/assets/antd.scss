@@ -1,0 +1,12 @@
+.ant-table-tbody>tr.ant-table-row:hover>td {
+  background: rgba(#efefef, 0.95);
+}
+
+.ant-table,
+.ant-form,
+.ant-input-disabled,
+.ant-input[disabled],
+.ant-input-number-disabled,
+.ant-picker-input>input[disabled] {
+  color: rgba(#000, 1)
+}

@@ -1,0 +1,22 @@
+{
+  "/api": {
+    "target": {
+      "protocol": "http",
+      "host": "10.198.170.92",
+      "port": "7002"
+    },
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "info"
+  },
+  "/SignalR": {
+    "target": {
+      "protocol": "http",
+      "host": "10.198.170.92",
+      "port": "7002"
+    },
+    "ws": true,
+    "secure": false,
+    "changeOrigin": true
+  }
+}

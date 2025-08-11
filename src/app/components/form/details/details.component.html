@@ -1,0 +1,291 @@
+<form *ngIf="validateForm" nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+  <nz-spin [nzSpinning]="isLoading" nzTip="Loading..." [nzSize]="'large'">
+    <div nz-row [nzGutter]="24">
+      <div [nzOffset]="1" nz-col [nzSpan]="23">
+        <nz-breadcrumb [nzAutoGenerate]="true"></nz-breadcrumb>
+      </div>
+      <div nz-col [nzOffset]="14" [nzSpan]="10">
+        <button [className]="['inner-box']" nz-button nzType="primary" (click)='locationBack($event)'>返回</button>
+        <button [className]="['inner-box']" nz-button nzType="primary" (click)='triggerEditMode($event)' *ngIf="(editPermission|async)&&editMode=='Update'"
+                #btnEdit>{{isModifyMode ? '取消編輯' : '編輯'}}</button>
+        <button [className]="['inner-box']" nz-button nzType="primary" *ngIf="isModifyMode">儲存</button>
+        <nz-tag [className]="['inner-box']" nzColor="processing" style="font-size: large" *ngIf="editPermission|async">管理者介面</nz-tag>
+        <!-- <a nz-popconfirm nzPopconfirmTitle="確定要刪除此筆單據資料嗎？" nzOkText="確定" nzCancelText="取消" (nzOnConfirm)="deleteClearance()" *ngIf="editPermission|async">
+          <button nz-button nzType="danger" [nzDanger]="true">刪除</button>
+        </a> -->
+      </div>
+    </div>
+    <div nz-col [nzSpan]="24">
+      <div nz-row [nzGutter]="24">
+        <div nz-col [nzSpan]="1"></div>
+        <div nz-col [nzSpan]="22">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="6">貨物資訊</div>
+            <div nz-col [nzSpan]="2">報關單號</div>
+            <div nz-col [nzSpan]="5">
+              <nz-form-item>
+                <!-- <nz-form-control [nzErrorTip]="'必須填入報關單號!!'">
+                  <input formControlName="clearanceId" (change)="clearanceIdChange($event)">
+                </nz-form-control> -->
+                <nz-form-control [nzErrorTip]="'必須填入報關單號!!'">
+                  <input formControlName="clearanceId" readonly>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzSpan]="2">報關時間</div>
+            <div nz-col [nzSpan]="3">
+              <label>
+                <nz-date-picker nzFormat="yyyy/MM/dd" formControlName="clearanceTime" readonly></nz-date-picker>
+              </label>
+            </div>
+            <!--
+            <div nz-col [nzSpan]="3">報關單檔案</div>
+            <div nz-col [nzSpan]="3">
+              <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.Clearance"
+                                       formControlName="clearanceFiles"></app-upload-file-history>
+              <button nz-button nzType="primary" *ngIf="!isFileButtonDisable" (click)='selectClearanceFile($event, "clearanceFiles")'>復用檔案</button>
+              <app-custom-upload
+                (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                [disabled]="this.isFileButtonDisable" [fileType]="FileType.Clearance"></app-custom-upload>
+            </div>
+          -->
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">請購案號</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="caseNum" readonly>
+              </label>
+            </div>
+            <div nz-col [nzSpan]="2">批號</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="lotNum" readonly>
+              </label>
+            </div>
+            <div nz-col [nzSpan]="2">批次</div>
+            <div nz-col [nzSpan]="3">
+              <label>
+                <input formControlName="batchNum" readonly>
+              </label>
+            </div>
+            <div nz-col [nzSpan]="5">押匯(併案)案號</div>
+            <div nz-col [nzSpan]="6">
+              <label>
+                <input formControlName="boeNum" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <!-- <div nz-col [nzSpan]="2">請購部門</div>
+            <div nz-col [nzSpan]="11">
+              <label>
+                <input formControlName="purchaseDept" readonly>
+              </label>
+            </div> -->
+            <div nz-col [nzSpan]="2">材料編號</div>
+            <div nz-col [nzSpan]="9">
+              <label>
+                <input formControlName="matCode" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">部門代號</div>
+            <div nz-col [nzSpan]="11">
+              <label>
+                <input formControlName="purchaseDeptCode" readonly>
+              </label>
+            </div>
+            <div nz-col [nzSpan]="2">規格代號</div>
+            <div nz-col [nzSpan]="9">
+              <label>
+                <input formControlName="specificationCode" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">中文品名</div>
+            <div nz-col [nzSpan]="22">
+              <label>
+                <input formControlName="chName" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">英文品名</div>
+            <div nz-col [nzSpan]="22">
+              <label>
+                <input formControlName="enName" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">越文品名</div>
+            <div nz-col [nzSpan]="22">
+              <label>
+                <input formControlName="vnName" readonly>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">發票上英文品名</div>
+            <div nz-col [nzSpan]="22">
+              <label>
+                <input formControlName="invoiceEnName">
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">報關單敘述</div>
+            <div nz-col [nzSpan]="22">
+              <label>
+                <textarea nz-input [nzAutosize]="{minRows:2}" formControlName="description"></textarea>
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">報關稅則</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="hsCode">
+              </label>
+            </div>
+            <div nz-col [nzSpan]="3">報關稅率(%)</div>
+            <div nz-col [nzSpan]="8">
+              <label>
+                <nz-input-number [nzMin]="0" [nzMax]="100" [nzStep]="1" [nzFormatter]="formatterPercent" [nzParser]="parserPercent" formControlName="taxRate"></nz-input-number>
+              </label>
+            </div>
+            <div nz-col [nzSpan]="3">原料品</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="rawMaterial">
+              </label>
+            </div>
+            <div nz-col [nzSpan]="2">適用產證</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="co">
+              </label>
+            </div>
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">分析分類</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="analysisClassification">
+              </label>
+            </div>
+            <!--<div nz-col [nzSpan]="3">分析分類<br/>公文號碼</div>
+            <div nz-col [nzSpan]="8">
+              <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.AnalysisClassification"
+                                       formControlName='analysisClassificationDocFiles'></app-upload-file-history>
+              <app-custom-upload (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                                 [disabled]="this.isFileButtonDisable" [fileType]="FileType.AnalysisClassification"></app-custom-upload>
+            </div>-->
+            <!--move-->
+            <div nz-col [nzSpan]="3">屬需檢驗項目</div>
+            <div nz-col [nzSpan]="8">
+              <label >
+                <input formControlName="inspectionItem">
+              </label>
+            </div>
+            <div nz-col [nzSpan]="3">化學品</div>
+            <div nz-col [nzSpan]="6">
+              <label >
+                <input formControlName="chemical">
+              </label>
+            </div>
+            <!--<div nz-col [nzSpan]="3">有效期限</div>
+            <div nz-col [nzSpan]="6">
+              <label>
+                <nz-date-picker nzFormat="yyyy/MM/dd" formControlName="analysisClassificationExpireDate"></nz-date-picker>
+              </label>
+            </div>-->
+          </div>
+          <!--<div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">屬需檢驗項目</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="inspectionItem">
+              </label>
+            </div>
+            <div nz-col [nzSpan]="3">檢驗公文依據
+            </div>
+            <div nz-col [nzSpan]="8">
+              <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.Inspection" formControlName='inspectionFiles'></app-upload-file-history>
+              <app-custom-upload (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                                 [disabled]="this.isFileButtonDisable" [fileType]="FileType.Inspection"></app-custom-upload>
+            </div>
+            <div nz-col [nzSpan]="3">生效時間</div>
+            <div nz-col [nzSpan]="6">
+              <label>
+                <nz-date-picker nzFormat="yyyy/MM/dd" formControlName="inspectionDocEffectiveTime"></nz-date-picker>
+              </label>
+            </div>
+          </div>-->
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">免稅註記</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="taxFreeContract">
+              </label>
+            </div>
+            <div nz-col [nzSpan]="3">免稅合同<br/>編號及項目</div>
+            <div nz-col [nzSpan]="4">
+              <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="24">
+                  <label>
+                    <input formControlName="taxFreeContractNumber">
+                  </label>
+                </div>
+                <div nz-col [nzSpan]="24">
+                  <label>
+                    <input formControlName="taxFreeContractItem">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!--
+            <div nz-col [nzSpan]="4">
+              <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.TaxFreeContract" formControlName='taxFreeContractFile'></app-upload-file-history>
+              <app-custom-upload (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                                 [disabled]="this.isFileButtonDisable" [fileType]="FileType.TaxFreeContract"></app-custom-upload>
+            </div>
+            -->
+            <!--<div nz-col [nzSpan]="3">化學品</div>
+            <div nz-col [nzSpan]="2">
+              <label>
+                <input formControlName="chemical">
+              </label>
+            </div>-->
+            <!--<div nz-col [nzSpan]="2">MSDS</div>
+            <div nz-col [nzSpan]="2">
+              <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.MSDS" formControlName='msds'></app-upload-file-history>
+              <app-custom-upload (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                                 [disabled]="this.isFileButtonDisable" [fileType]="FileType.MSDS"></app-custom-upload>
+            </div>-->
+          </div>
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="2">其他備註：</div>
+            <div nz-col [nzSpan]="16">
+              <label>
+                <input formControlName="remark">
+              </label>
+            </div>
+            <!--<div nz-col [nzSpan]="2">其他附件</div>
+            <div nz-col [nzSpan]="4">
+              <div formArrayName="files" *ngFor="let item of validateForm.get('files')['value'];">
+                <app-upload-file-history [showTrash]="isModifyMode" (ngModelChange)="removePath($event)" [fileType]="FileType.Other" [value]="item"></app-upload-file-history>
+              </div>
+              <app-custom-upload (uploadSuccess)="handleFileUpload($event)" [clearanceId]="this.validateForm.get('clearanceId').value" *ngIf="!isFileButtonDisable"
+                                 [disabled]="this.isFileButtonDisable" [fileType]="FileType.Other"></app-custom-upload>
+            </div>-->
+          </div>
+        </div>
+        <div nz-col [nzSpan]="1"></div>
+      </div>
+    </div>
+  </nz-spin>
+</form>

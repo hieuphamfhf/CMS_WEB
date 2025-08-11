@@ -1,0 +1,6 @@
+<div *ngIf="filePath">
+  <button nz-button nzType="dashed" nzShape="circle" *ngIf="showTrash" (click)="removeFilePath($event)">
+    <i nz-icon nzType="delete" nzTheme="outline"></i>
+  </button>
+  <a target="_blank" [href]="filePath">{{this.utils.getFileName(filePath)}}</a>
+</div>
