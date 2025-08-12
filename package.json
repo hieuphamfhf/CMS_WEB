@@ -3,12 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "start:dev": "ng serve --configuration=dev",
-    "start:prod": "ng serve --configuration=production --optimization=false --sourceMap=true",
-    "build": "ng build --base-href /ClientApp/ ",
-    "build:dev": "ng build --base-href /ClientApp/  --configuration=dev",
-    "build:prod": "ng build --base-href /ClientApp/  --configuration=production",
+    "start": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng serve\"",
+    "start:dev": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng serve --configuration=dev\"",
+    "start:prod": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng serve --configuration=production --optimization=false --sourceMap=true\"",
+    "build": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng build --base-href /ClientApp/\"",
+    "build:dev": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng build --base-href /ClientApp/ --configuration=dev\"",
+    "build:prod": "powershell -Command \"$env:NODE_OPTIONS='--openssl-legacy-provider'; ng build --base-href /ClientApp/ --configuration=production\"",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"
