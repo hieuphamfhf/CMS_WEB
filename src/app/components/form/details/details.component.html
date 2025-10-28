@@ -28,7 +28,8 @@
                   <input formControlName="clearanceId" (change)="clearanceIdChange($event)">
                 </nz-form-control> -->
                 <nz-form-control [nzErrorTip]="'必須填入報關單號!!'">
-                  <input formControlName="clearanceId" readonly>
+                  <!-- <input formControlName="clearanceId" readonly> -->
+                   <input formControlName="clearanceId" >
                 </nz-form-control>
               </nz-form-item>
             </div>
@@ -54,19 +55,22 @@
             <div nz-col [nzSpan]="2">請購案號</div>
             <div nz-col [nzSpan]="2">
               <label>
-                <input formControlName="caseNum" readonly>
+                <!-- <input formControlName="caseNum" readonly> -->
+                <input formControlName="caseNum" >
               </label>
             </div>
             <div nz-col [nzSpan]="2">批號</div>
             <div nz-col [nzSpan]="2">
               <label>
-                <input formControlName="lotNum" readonly>
+                <!-- <input formControlName="lotNum" readonly> -->
+                  <input formControlName="lotNum" >
               </label>
             </div>
             <div nz-col [nzSpan]="2">批次</div>
             <div nz-col [nzSpan]="3">
               <label>
-                <input formControlName="batchNum" readonly>
+                <!-- <input formControlName="batchNum" readonly> -->
+                <input formControlName="batchNum" >
               </label>
             </div>
             <div nz-col [nzSpan]="5">押匯(併案)案號</div>
@@ -86,7 +90,8 @@
             <div nz-col [nzSpan]="2">材料編號</div>
             <div nz-col [nzSpan]="9">
               <label>
-                <input formControlName="matCode" readonly>
+                <!-- <input formControlName="matCode" readonly> -->
+                <input formControlName="matCode" >
               </label>
             </div>
           </div>
